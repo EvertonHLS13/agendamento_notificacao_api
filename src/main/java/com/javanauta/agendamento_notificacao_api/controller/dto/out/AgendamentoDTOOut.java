@@ -6,6 +6,7 @@ import com.javanauta.agendamento_notificacao_api.infrastructure.enums.StatusModi
 import java.time.LocalDateTime;
 
 public record AgendamentoDTOOut(
+        Long id,
         String emailDestinatario,
         String telefoneDestinatario,
         String mensagem,
