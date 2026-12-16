@@ -1,0 +1,23 @@
+package com.javanauta.agendamento_notificacao_api.business.service;
+
+import com.javanauta.agendamento_notificacao_api.business.mapper.IAgendamentoMapper;
+import com.javanauta.agendamento_notificacao_api.controller.dto.in.AgendamentoDTOIn;
+import com.javanauta.agendamento_notificacao_api.controller.dto.out.AgendamentoDTOOut;
+import com.javanauta.agendamento_notificacao_api.infrastructure.repository.AgendamentoRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class AgendamentoService {
+
+     private final AgendamentoRepository repository;
+     private final IAgendamentoMapper  agendamentoMapper;
+
+     public AgendamentoDTOOut gravarAgendamento(AgendamentoDTOIn agendamento) {
+        return agendamentoMapper.toDtoOut(
+          repository.save(agendamentoMapper.toEntity(agendamento)));
+     }
+
+
+}
