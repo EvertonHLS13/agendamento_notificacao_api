@@ -1,6 +1,6 @@
 package com.javanauta.agendamento_notificacao_api.infrastructure.entities;
 
-import com.javanauta.agendamento_notificacao_api.infrastructure.enums.StatusModificacaoEnum;
+import com.javanauta.agendamento_notificacao_api.infrastructure.enums.StatusNotificacaoEnum;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -24,14 +24,15 @@ public class Agendamento {
     private String telefoneDestinatario;
     private LocalDateTime dataHoraEnvio;
     private LocalDateTime dataHoraAgendamento;
+    private LocalDateTime dataHoraModificacao;
     private String mensagem;
-    private StatusModificacaoEnum statusModificacao;
+    private StatusNotificacaoEnum statusNotificacao;
 
 
     @PrePersist
     private void prePersist() {
         this.dataHoraAgendamento = LocalDateTime.now();
-        this.statusModificacao = StatusModificacaoEnum.AGENDADO;
+        this.statusNotificacao = StatusNotificacaoEnum.AGENDADO;
     }
 
 }
