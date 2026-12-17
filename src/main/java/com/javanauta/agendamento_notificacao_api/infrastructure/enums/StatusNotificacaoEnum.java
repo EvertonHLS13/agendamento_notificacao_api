@@ -1,6 +1,6 @@
 package com.javanauta.agendamento_notificacao_api.infrastructure.enums;
 
-public enum StatusModificacaoEnum {
+public enum StatusNotificacaoEnum {
 
     AGENDADO,
     ENVIADO,

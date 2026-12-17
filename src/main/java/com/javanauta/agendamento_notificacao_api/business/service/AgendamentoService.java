@@ -24,4 +24,11 @@ public class AgendamentoService {
         return agendamentoMapper.toDtoOut(
           repository.findById(id).orElseThrow(() -> new RuntimeException("Agendamento não encontrado")));
      }
+
+     public void cancelarAgendamento(Long id) {
+        Agendamento agendamento = repository.
+                findById(id).orElseThrow(() -> new RuntimeException("Agendamento não encontrado"));
+        repository.save(agendamentoMapper.toEntityCancelamento(agendamento));
+     }
+
 }

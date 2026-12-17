@@ -1,7 +1,7 @@
 package com.javanauta.agendamento_notificacao_api.controller.dto.out;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.javanauta.agendamento_notificacao_api.infrastructure.enums.StatusModificacaoEnum;
+import com.javanauta.agendamento_notificacao_api.infrastructure.enums.StatusNotificacaoEnum;
 
 import java.time.LocalDateTime;
 
@@ -12,5 +12,10 @@ public record AgendamentoDTOOut(
         String mensagem,
         @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd-MM-yyyy HH:mm:ss")
         LocalDateTime dataHoraEnvio,
-        StatusModificacaoEnum statusModificacao) {
+        @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd-MM-yyyy HH:mm:ss")
+        LocalDateTime dataHoraAgendamento,
+        @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd-MM-yyyy HH:mm:ss")
+        LocalDateTime dataHoraModificacao,
+        StatusNotificacaoEnum statusNotificacao) {
+
 }
